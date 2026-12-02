@@ -2,8 +2,8 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { ServiceItem } from "@/data/site-data";
+import { ArrowRight, Tag } from "lucide-react";
+import { getRelatedPackagesForService, ServiceItem } from "@/data/site-data";
 import { ServiceVisual3D } from "./ServiceVisual3D";
 
 export function ServiceCard3D({ service }: { service: ServiceItem }) {
@@ -77,11 +77,27 @@ export function ServiceCard3D({ service }: { service: ServiceItem }) {
         <p className="mt-2.5 text-sm leading-relaxed text-brand-muted">
           {service.description}
         </p>
+
+        {/* Related Package Badges */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {getRelatedPackagesForService(service.slug).map((pkg) => (
+            <Link
+              key={pkg.id}
+              href={pkg.anchorHref}
+              className="inline-flex items-center gap-1 rounded-full border border-brand-lavender bg-[#FAF8FF] px-2.5 py-1 text-[10px] font-extrabold text-brand-deep transition hover:border-brand-purple hover:bg-brand-lavender"
+            >
+              <Tag className="h-3 w-3 text-brand-purple" />
+              <span>
+                Pkg {pkg.packageNumber}: {pkg.price}
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div
         style={{ transform: "translateZ(18px)" }}
-        className="relative mt-6 border-t border-slate-100 pt-4"
+        className="relative mt-6 flex items-center justify-between gap-2 border-t border-slate-100 pt-4"
       >
         <Link
           href={`/services/${service.slug}`}
@@ -89,6 +105,12 @@ export function ServiceCard3D({ service }: { service: ServiceItem }) {
         >
           <span>Learn More</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+        </Link>
+        <Link
+          href="/packages"
+          className="text-[11px] font-bold text-brand-purple hover:text-brand-deep"
+        >
+          View Packages &rarr;
         </Link>
       </div>
     </article>

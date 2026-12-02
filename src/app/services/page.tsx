@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SERVICES, SITE_INFO } from "@/data/site-data";
+import { ArrowRight, Tag } from "lucide-react";
+import { getRelatedPackagesForService, SERVICES, SITE_INFO } from "@/data/site-data";
 import { ServiceVisual3D } from "@/components/ServiceVisual3D";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
@@ -60,6 +60,25 @@ export default function ServicesPage() {
                   <p className="mt-3 text-sm leading-relaxed text-brand-muted">
                     {srv.description}
                   </p>
+
+                  {/* Related Packages */}
+                  <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-muted">
+                      Related:
+                    </span>
+                    {getRelatedPackagesForService(srv.slug).map((pkg) => (
+                      <Link
+                        key={pkg.id}
+                        href={pkg.anchorHref}
+                        className="inline-flex items-center gap-1 rounded-full border border-brand-lavender bg-[#FAF8FF] px-2.5 py-1 text-[11px] font-bold text-brand-deep transition hover:border-brand-purple hover:bg-brand-lavender"
+                      >
+                        <Tag className="h-3 w-3 text-brand-purple" />
+                        <span>
+                          {pkg.title} ({pkg.price})
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">

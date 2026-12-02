@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Mail, MapPin, MessageCircle, Phone, CalendarCheck } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE_INFO } from "@/data/site-data";
@@ -97,7 +98,9 @@ export default function ContactPage() {
               <p className="mt-1 mb-6 text-sm text-brand-muted">
                 Protected against spam • Direct response from Ad-Vridhi leadership
               </p>
-              <ContactForm />
+              <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-[#FAF8FF]" />}>
+                <ContactForm />
+              </Suspense>
             </div>
           </div>
         </div>

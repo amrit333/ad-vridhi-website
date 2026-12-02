@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_INFO.siteUrl;
   const now = new Date();
 
-  const staticRoutes = ["", "/about", "/services", "/works", "/blog", "/contact"].map(
+  const staticRoutes = ["", "/about", "/services", "/packages", "/works", "/blog", "/contact"].map(
     (route) => ({
       url: `${base}${route}`,
       lastModified: now,

@@ -29,6 +29,7 @@ export function Footer() {
               <li><Link href="/" className="hover:text-brand-purple">Home</Link></li>
               <li><Link href="/about" className="hover:text-brand-purple">About Ad-Vridhi</Link></li>
               <li><Link href="/services" className="hover:text-brand-purple">All Services</Link></li>
+              <li><Link href="/packages" className="hover:text-brand-purple">Packages &amp; Pricing</Link></li>
               <li><Link href="/works" className="hover:text-brand-purple">Portfolio &amp; Concepts</Link></li>
               <li><Link href="/blog" className="hover:text-brand-purple">Growth Blog</Link></li>
               <li><Link href="/contact" className="hover:text-brand-purple">Contact Us</Link></li>
@@ -98,7 +99,9 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-brand-muted sm:flex-row">
-          <p>&copy; {year} {SITE_INFO.brandName}. All rights reserved.</p>
+          <p>
+            &copy; {year} {SITE_INFO.brandName} &bull; Digital Growth Studio &bull; An Amritasia Group Product &bull; {SITE_INFO.location}
+          </p>
           <p>Serving {SITE_INFO.serviceRegions}</p>
         </div>
       </div>

@@ -956,3 +956,257 @@ export const BLOG_POSTS: BlogArticle[] = [
     ],
   },
 ];
+
+export interface GrowthRetainerPackage {
+  id: string;
+  number: string;
+  title: string;
+  badge: string;
+  mostPopular?: boolean;
+  price: string;
+  billingCycle: string;
+  summary: string;
+  deliverables: string[];
+  trackRecordNote?: string;
+  ctaLabel: string;
+  visualType: ServiceItem["visualType"];
+  prefillService: string;
+  prefillBudget: string;
+  whatsappText: string;
+}
+
+export interface WebsiteTierPackage {
+  id: string;
+  tier: string;
+  stack: string;
+  idealFor: string;
+  timeline: string;
+  investmentInr: string;
+  highlighted?: boolean;
+}
+
+export const MONTHLY_RETAINER_PACKAGES: GrowthRetainerPackage[] = [
+  {
+    id: "social-media-growth-production",
+    number: "01",
+    title: "Social Media Growth & Production",
+    badge: "CONTENT & SOCIAL",
+    price: "₹24,999",
+    billingCycle: "/ month",
+    summary:
+      "Complete done-for-you content shooting, scripting, editing, and page management.",
+    deliverables: [
+      "20 Custom Posts / Month (15 High-Retention Edited Reels + 5 Custom Storytelling Carousels)",
+      "Dedicated Monthly Content Shooting & Direction",
+      "Hook-Driven Reel Scripts, Captions & Hashtags",
+      "Full Social Media Management & Content Calendar",
+      "Monthly Reach & Growth Analytics Report",
+    ],
+    ctaLabel: "Start Social Growth →",
+    visualType: "megaphone",
+    prefillService: "Social Media Marketing",
+    prefillBudget: "Under ₹25,000 / month",
+    whatsappText:
+      "Hi Amritpal, I'm interested in Package 01: Social Media Growth & Production (₹24,999/month) at Ad-Vridhi.",
+  },
+  {
+    id: "social-media-reels-ads-growth",
+    number: "02",
+    title: "Social Media + Reels Ads Growth",
+    badge: "MOST POPULAR • CONTENT + PAID ADS",
+    mostPopular: true,
+    price: "₹34,999",
+    billingCycle: "/ month (+ ad spend)",
+    summary:
+      "Complete content shooting, 20 monthly posts, page management, and targeted Reels ad campaigns.",
+    deliverables: [
+      "20 Custom Posts / Month (15 Edited Reels + 5 Carousels)",
+      "Dedicated Content Shooting & Direction by Us",
+      "Paid Reels Boosting & Meta Ads Manager Campaigns",
+      "15 Reel Scripts, Ad Copy & Full IG/FB Management",
+      "Bi-Weekly Ads & Growth Performance Report",
+    ],
+    ctaLabel: "Scale With Reels Ads →",
+    visualType: "video",
+    prefillService: "Complete Website + Growth Retainer",
+    prefillBudget: "₹25,000 – ₹60,000 / month",
+    whatsappText:
+      "Hi Amritpal, I'm interested in Package 02: Social Media + Reels Ads Growth (₹34,999/month + ad spend) at Ad-Vridhi.",
+  },
+  {
+    id: "search-engine-optimization",
+    number: "03",
+    title: "Search Engine Optimization (SEO)",
+    badge: "SEO & SEARCH GROWTH",
+    price: "₹19,999",
+    billingCycle: "/ month",
+    summary:
+      "Comprehensive technical SEO, on-page architecture, keyword research, and contextual off-page link building.",
+    deliverables: [
+      "Technical SEO & Google Search Console Crawl Audits",
+      "Core Web Vitals Tuning & Semantic On-Page Architecture",
+      "On-Page Metadata, Schema & Internal Link Structure",
+      "Competitor Keyword Gap Research (SEMrush & Ahrefs)",
+      "Off-Page Authority Backlink Acquisition",
+      "Monthly Organic Ranking & Traffic Reporting",
+    ],
+    trackRecordNote:
+      "Executed end-to-end technical and off-page SEO campaigns including crawl recovery and regional ranking improvements for Daydream Epoxy.",
+    ctaLabel: "Request SEO Strategy →",
+    visualType: "graph",
+    prefillService: "Search Engine Optimization",
+    prefillBudget: "Under ₹25,000 / month",
+    whatsappText:
+      "Hi Amritpal, I'm interested in Package 03: Search Engine Optimization (₹19,999/month) at Ad-Vridhi.",
+  },
+  {
+    id: "performance-marketing",
+    number: "04",
+    title: "Performance Marketing",
+    badge: "PAID ACQUISITION",
+    price: "₹24,999",
+    billingCycle: "/ month (+ ad spend)",
+    summary:
+      "Multi-stage Facebook, Instagram, and Google Search campaigns built with Custom & Lookalike Audiences, Pixel tracking, and continuous A/B testing to lower CPL.",
+    deliverables: [
+      "Meta Ads (Facebook & Instagram) Campaign Architecture",
+      "Google Search & PPC Keyword Bidding Strategy",
+      "Meta Pixel & Conversion Tracking Implementation",
+      "Custom, Lookalike & Bottom-of-Funnel Retargeting",
+      "Weekly CTR, CPC, CPL & ROAS Optimisation",
+    ],
+    trackRecordNote:
+      "Historical benchmark from founder experience: 200+ qualified leads generated via Meta Ads in 2 months for Solitaire Infosys. Results vary by industry, offer, and ad budget.",
+    ctaLabel: "Launch Paid Campaigns →",
+    visualType: "target",
+    prefillService: "Performance Marketing",
+    prefillBudget: "₹25,000 – ₹60,000 / month",
+    whatsappText:
+      "Hi Amritpal, I'm interested in Package 04: Performance Marketing (₹24,999/month + ad spend) at Ad-Vridhi.",
+  },
+];
+
+export const WEBSITE_DEVELOPMENT_TIERS: WebsiteTierPackage[] = [
+  {
+    id: "essential-business-website",
+    tier: "Essential Business Website",
+    stack: "WordPress / Static HTML5",
+    idealFor: "Startups, local businesses, portfolios, and service providers",
+    timeline: "12–18 Working Days",
+    investmentInr: "₹25,000 – ₹30,000",
+  },
+  {
+    id: "standard-ecommerce-wp",
+    tier: "Standard E-Commerce (WordPress)",
+    stack: "WordPress + WooCommerce",
+    idealFor: "Growing retail brands wanting full ownership and flexible SEO",
+    timeline: "28–33 Working Days",
+    investmentInr: "₹50,000 – ₹80,000",
+  },
+  {
+    id: "growth-ecommerce-shopify",
+    tier: "Growth E-Commerce (Shopify)",
+    stack: "Shopify (Liquid / Dawn or Custom Theme)",
+    idealFor: "D2C brands, dropshipping, and high-converting online stores",
+    timeline: "33–43 Working Days",
+    investmentInr: "₹60,000 – ₹1,00,000",
+    highlighted: true,
+  },
+  {
+    id: "custom-web-application",
+    tier: "Custom Web Application",
+    stack: "Next.js, React, Node.js, MongoDB",
+    idealFor: "SaaS platforms, custom booking portals, and complex web apps",
+    timeline: "5–9 Weeks",
+    investmentInr: "₹80,000 – ₹1,20,000+",
+  },
+];
+
+export const WEBSITE_INCLUDED_FEATURES = [
+  "Custom responsive business websites & landing pages",
+  "WordPress & modern Next.js / TypeScript builds",
+  "Conversion-focused UI/UX & persuasive hierarchy",
+  "On-page technical SEO & schema markup",
+  "GA4 & Meta Pixel integration readiness",
+];
+
+export const WEBSITE_ENGINEERING_NOTE =
+  "Every site is engineered around conversion clarity, mobile responsiveness, and Lighthouse performance.";
+
+export interface RelatedPackageSummary {
+  id: string;
+  anchorHref: string;
+  contactHref: string;
+  whatsappHref: string;
+  badge: string;
+  packageNumber: string;
+  title: string;
+  price: string;
+  billingCycle: string;
+  summary: string;
+  deliverables: string[];
+  mostPopular?: boolean;
+  trackRecordNote?: string;
+}
+
+const SERVICE_TO_RETAINER_IDS: Record<string, string[]> = {
+  "performance-marketing": ["performance-marketing", "social-media-reels-ads-growth"],
+  "lead-generation": ["performance-marketing", "social-media-reels-ads-growth"],
+  "social-media-marketing": ["social-media-growth-production", "social-media-reels-ads-growth"],
+  "search-engine-optimization": ["search-engine-optimization"],
+  "instagram-automation": ["social-media-reels-ads-growth", "social-media-growth-production"],
+  "ai-powered-marketing": ["social-media-growth-production", "social-media-reels-ads-growth"],
+  "youtube-marketing": ["social-media-growth-production"],
+};
+
+export function getRelatedPackagesForService(slug: string): RelatedPackageSummary[] {
+  if (slug === "website-development") {
+    return [
+      {
+        id: "website-engineering",
+        anchorHref: "/packages#pkg-website-engineering",
+        contactHref: `/contact?package=${encodeURIComponent(
+          "Package 05: Website Development & Web Engineering"
+        )}&service=${encodeURIComponent(
+          "Website Development"
+        )}&budget=${encodeURIComponent("₹50,000 – ₹1,20,000+ (Web Build)")}`,
+        whatsappHref: `${SITE_INFO.founder.whatsappUrl}?text=${encodeURIComponent(
+          "Hi Amritpal, I'm interested in Package 05: Website Development & Web Engineering (₹25,000 – ₹1,20,000+) at Ad-Vridhi."
+        )}`,
+        badge: "PACKAGE 05 • 4 FIXED-SCOPE TIERS",
+        packageNumber: "05",
+        title: "Website Development & Web Engineering",
+        price: "₹25,000 – ₹1,20,000+",
+        billingCycle: "fixed build (4 tiers)",
+        summary:
+          "Essential Business Websites (₹25K–₹30K), WooCommerce Stores (₹50K–₹80K), Shopify Stores (₹60K–₹1L), and Custom Next.js Apps (₹80K–₹1.2L+).",
+        deliverables: WEBSITE_INCLUDED_FEATURES,
+      },
+    ];
+  }
+
+  const ids = SERVICE_TO_RETAINER_IDS[slug] || ["performance-marketing"];
+  return ids
+    .map((id) => MONTHLY_RETAINER_PACKAGES.find((p) => p.id === id))
+    .filter((p): p is GrowthRetainerPackage => Boolean(p))
+    .map((pkg) => ({
+      id: pkg.id,
+      anchorHref: `/packages#pkg-${pkg.id}`,
+      contactHref: `/contact?package=${encodeURIComponent(
+        `Package ${pkg.number}: ${pkg.title}`
+      )}&service=${encodeURIComponent(pkg.prefillService)}&budget=${encodeURIComponent(
+        pkg.prefillBudget
+      )}`,
+      whatsappHref: `${SITE_INFO.founder.whatsappUrl}?text=${encodeURIComponent(pkg.whatsappText)}`,
+      badge: pkg.badge,
+      packageNumber: pkg.number,
+      title: pkg.title,
+      price: pkg.price,
+      billingCycle: pkg.billingCycle,
+      summary: pkg.summary,
+      deliverables: pkg.deliverables,
+      mostPopular: pkg.mostPopular,
+      trackRecordNote: pkg.trackRecordNote,
+    }));
+}
+

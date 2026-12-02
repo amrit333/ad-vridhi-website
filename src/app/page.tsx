@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, Compass, Palette, BarChart3, Bot } from "lucide-react";
 import { HeroSection } from "@/components/HeroSection";
 import { ServiceCard3D } from "@/components/ServiceCard3D";
@@ -6,8 +7,10 @@ import { PortfolioSection } from "@/components/PortfolioSection";
 import { ToolsWall } from "@/components/ToolsWall";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { WebDesignShowcase } from "@/components/WebDesignShowcase";
+import { CampaignWorkflow } from "@/components/CampaignWorkflow";
 import { CapabilitiesCharacterStage } from "@/components/CapabilitiesCharacterStage";
 import { PortfolioCaseStudiesSection } from "@/components/PortfolioCaseStudiesSection";
+import { PackagesShowcase } from "@/components/PackagesShowcase";
 import { MagneticLink } from "@/components/MagneticLink";
 import {
   PROCESS_STEPS,
@@ -38,7 +41,7 @@ export default function HomePage() {
               <p className="mt-4 text-base leading-relaxed text-brand-muted">
                 Instead of isolated tactics, Ad-Vridhi unifies performance media, organic content, technical SEO, ManyChat automation, and modern web development into one cohesive system.
               </p>
-              <div className="mt-7">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <MagneticLink
                   href="/services"
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-purple to-brand-electric px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-soft"
@@ -46,6 +49,12 @@ export default function HomePage() {
                   <span>Explore All 8 Services</span>
                   <ArrowRight className="h-4 w-4" />
                 </MagneticLink>
+                <Link
+                  href="#packages"
+                  className="inline-flex items-center gap-2 rounded-full border border-brand-lavender bg-[#FAF8FF] px-5 py-3.5 text-xs font-extrabold uppercase tracking-wider text-brand-deep transition hover:bg-brand-lavender"
+                >
+                  <span>View Packages</span>
+                </Link>
               </div>
             </div>
 
@@ -150,6 +159,9 @@ export default function HomePage() {
       {/* 9. Creative Web Design Concepts Showcase */}
       <WebDesignShowcase />
 
+      {/* 9.5 Interactive AI-Powered Advertising Campaign Intelligence Workflow */}
+      <CampaignWorkflow />
+
       {/* 10. Our 6-Stage Process Timeline */}
       <section className="bg-white py-20 sm:py-24" id="process">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -183,6 +195,40 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10.5 Transparent Growth Packages & Website Engineering Pricing */}
+      <section
+        id="packages"
+        className="scroll-mt-20 border-t border-brand-lavender bg-gradient-to-b from-white via-[#FAF8FF] to-white py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div data-gsap-reveal className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <span className="inline-block rounded-full bg-brand-lavender px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-deep">
+                TRANSPARENT GROWTH PACKAGES
+              </span>
+              <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-brand-ink sm:text-5xl">
+                Productized Growth Systems. Built &amp; Executed Directly By The Founder.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">
+                No bloated agency retainers or junior handoffs. Choose a monthly growth retainer or a fixed-timeline web engineering build tailored to your stage.
+              </p>
+            </div>
+
+            <MagneticLink
+              href="/packages"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-purple/30 bg-white px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-brand-deep shadow-xs transition hover:bg-brand-lavender"
+            >
+              <span>Open Full Packages Page</span>
+              <ArrowRight className="h-4 w-4" />
+            </MagneticLink>
+          </div>
+
+          <div className="mt-10">
+            <PackagesShowcase embedded />
           </div>
         </div>
       </section>

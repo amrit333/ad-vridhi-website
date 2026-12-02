@@ -1,12 +1,57 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { SERVICES } from "@/data/site-data";
 
+const BUDGET_OPTIONS = [
+  "Under ₹25,000 / month",
+  "₹25,000 – ₹60,000 / month",
+  "₹60,000 – ₹1,50,000 / month",
+  "₹1,50,000+ / month or Custom Project",
+  "₹25,000 – ₹30,000 (Essential Web Build)",
+  "₹50,000 – ₹1,20,000+ (Web / E-Commerce Build)",
+];
+
 export function ContactForm() {
+  const searchParams = useSearchParams();
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [selectedService, setSelectedService] = useState(SERVICES[0]?.title || "Performance Marketing");
+  const [selectedBudget, setSelectedBudget] = useState(BUDGET_OPTIONS[1]);
+  const [projectDetails, setProjectDetails] = useState("");
+
+  useEffect(() => {
+    const pkgParam = searchParams.get("package");
+    const serviceParam = searchParams.get("service");
+    const budgetParam = searchParams.get("budget");
+
+    if (serviceParam) {
+      const matched = SERVICES.find((s) => s.title.toLowerCase() === serviceParam.toLowerCase());
+      if (matched) {
+        setSelectedService(matched.title);
+      } else if (serviceParam === "Complete Website + Growth Retainer") {
+        setSelectedService(serviceParam);
+      }
+    }
+
+    if (budgetParam) {
+      if (BUDGET_OPTIONS.includes(budgetParam)) {
+        setSelectedBudget(budgetParam);
+      } else if (/25,000.*30,000/.test(budgetParam)) {
+        setSelectedBudget("₹25,000 – ₹30,000 (Essential Web Build)");
+      } else if (/50,000|60,000|80,000|1,00,000|1,20,000/.test(budgetParam)) {
+        setSelectedBudget("₹50,000 – ₹1,20,000+ (Web / E-Commerce Build)");
+      }
+    }
+
+    if (pkgParam) {
+      setProjectDetails(
+        `Interested in: ${pkgParam}${budgetParam ? ` (${budgetParam})` : ""}. Please share next steps and onboarding timeline.`
+      );
+    }
+  }, [searchParams]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,6 +99,7 @@ export function ContactForm() {
           "Thank you! Your Ad-Vridhi enquiry has been received. Our team will respond within 1 business day.",
       });
       form.reset();
+      setProjectDetails("");
     } catch (err) {
       setStatus({
         type: "error",
@@ -162,6 +208,8 @@ export function ContactForm() {
           <select
             id="service"
             name="service"
+            value={selectedService}
+            onChange={(e) => setSelectedService(e.target.value)}
             className="w-full rounded-xl border border-brand-lavender bg-[#FAF8FF] px-4 py-3 text-sm text-brand-ink outline-none transition focus:border-brand-purple focus:bg-white"
           >
             {SERVICES.map((srv) => (
@@ -175,17 +223,20 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="budget" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-brand-deep">
-            Estimated Monthly Budget
+            Estimated Budget / Package Tier
           </label>
           <select
             id="budget"
             name="budget"
+            value={selectedBudget}
+            onChange={(e) => setSelectedBudget(e.target.value)}
             className="w-full rounded-xl border border-brand-lavender bg-[#FAF8FF] px-4 py-3 text-sm text-brand-ink outline-none transition focus:border-brand-purple focus:bg-white"
           >
-            <option value="Under ₹25,000 / month">Under ₹25,000 / month</option>
-            <option value="₹25,000 – ₹60,000 / month">₹25,000 – ₹60,000 / month</option>
-            <option value="₹60,000 – ₹1,50,000 / month">₹60,000 – ₹1,50,000 / month</option>
-            <option value="₹1,50,000+ / month or Custom Project">₹1,50,000+ / month or Custom Project</option>
+            {BUDGET_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -198,6 +249,8 @@ export function ContactForm() {
           id="projectDetails"
           name="projectDetails"
           rows={4}
+          value={projectDetails}
+          onChange={(e) => setProjectDetails(e.target.value)}
           placeholder="Tell us about your current bottlenecks, target market, or timeline..."
           className="w-full rounded-xl border border-brand-lavender bg-[#FAF8FF] px-4 py-3 text-sm text-brand-ink outline-none transition focus:border-brand-purple focus:bg-white"
         />
