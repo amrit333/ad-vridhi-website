@@ -6,23 +6,23 @@ interface BrandMarkProps {
 
 export function BrandMark({ size = "header" }: BrandMarkProps) {
   const isFooter = size === "footer";
-  const imgDimension = isFooter ? 72 : 48;
+  const imgDimension = isFooter ? 84 : 54;
 
   return (
     <Link
       href="/"
-      className="inline-flex items-center gap-3.5 rounded-xl p-1.5 -ml-1.5 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple"
+      className="inline-flex items-center gap-3 rounded-xl p-1.5 -ml-1.5 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple"
       aria-label="Ad-Vridhi Home"
     >
-      <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white p-1">
-        {/* Exact unmodified official uploaded logo preserving 1:1 proportions */}
+      <span className="inline-flex shrink-0 items-center justify-center p-0.5">
+        {/* Exact unmodified official uploaded transparent PNG logo preserving 1:1 proportions */}
         <img
-          src="/assets/ad-vridhi-logo.jpg"
+          src="/assets/ad-vridhi-logo.png"
           alt="Ad-Vridhi official logo"
           width={1024}
           height={1024}
           style={{ width: imgDimension, height: imgDimension }}
-          className="aspect-square rounded-md object-contain"
+          className="aspect-square object-contain"
         />
       </span>
       <span className="flex flex-col leading-tight">

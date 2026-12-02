@@ -142,6 +142,253 @@ export const PORTFOLIO_BRANDS = [
   },
 ];
 
+export interface CaseStudyModalData {
+  id: "solitaire" | "stitchery" | "daydream" | "techwealth";
+  brandName: string;
+  cardSubtitle: string;
+  projectTitle: string;
+  category: string;
+  overview: string;
+  objectives: string[];
+  challenge: string;
+  strategyExecution: string[];
+  tools: string[];
+  closingSummary: string;
+  fallbackImage: string;
+  /* Project 1: Distinct Paid vs Organic metrics */
+  paidMetrics?: { value: string; label: string; period: string }[];
+  organicMetrics?: { value: string; label: string; period: string }[];
+  /* Project 2: Views/Reach + Visual Automation Flow */
+  launchMetrics?: { value: string; label: string; period: string }[];
+  automationFlow?: string[];
+  /* Project 3: Qualitative SEO activity modules + transparent note */
+  seoActivities?: { title: string; detail: string }[];
+  seoDisclaimer?: string;
+  /* Project 4: YouTube Analytics Dashboard metrics */
+  youtubeMetrics?: { value: string; label: string }[];
+  youtubePeriod?: string;
+}
+
+export const CASE_STUDY_MODALS: CaseStudyModalData[] = [
+  {
+    id: "solitaire",
+    brandName: "Solitaire Infosys",
+    cardSubtitle: "Meta Ads & Organic Instagram Growth Portfolio Project.",
+    projectTitle: "Meta Ads & Organic Instagram Growth",
+    category: "Performance Marketing | Lead Generation | Social Media Growth",
+    overview:
+      "Executed digital marketing and lead generation activities for Solitaire Infosys, focusing on paid Meta advertising, organic Instagram growth and automated enquiry generation.",
+    objectives: [
+      "Generate qualified leads.",
+      "Increase Instagram visibility.",
+      "Improve audience engagement.",
+      "Create an automated lead capture process.",
+    ],
+    challenge:
+      "Drive consistent, qualified student and training enquiries across both paid Meta campaigns and zero-ad-spend organic social funnels without conflating channel attribution.",
+    strategyExecution: [
+      "Facebook and Instagram advertising.",
+      "Meta Pixel and conversion tracking.",
+      "Custom and Lookalike Audiences.",
+      "A/B testing of ad creatives and audience segments.",
+      "Organic Instagram content strategy.",
+      "Educational reels and story CTAs.",
+      "ManyChat comment-to-DM automation.",
+      "Monthly performance monitoring.",
+    ],
+    paidMetrics: [
+      {
+        value: "200+",
+        label: "Qualified Leads",
+        period: "Generated through Meta Ads in 2 months (Paid Campaign)",
+      },
+    ],
+    organicMetrics: [
+      {
+        value: "150+",
+        label: "Organic Leads",
+        period: "Generated in 6 months at ₹0 CPL (Organic Funnel)",
+      },
+      {
+        value: "9,200+",
+        label: "Followers",
+        period: "Achieved through organic Instagram growth (Zero Ad Spend)",
+      },
+      {
+        value: "120K+",
+        label: "Monthly Reach",
+        period: "Achieved without paid advertising",
+      },
+    ],
+    tools: [
+      "Meta Ads Manager",
+      "Meta Business Suite",
+      "ManyChat",
+      "Canva",
+      "ChatGPT",
+      "Google Analytics 4",
+    ],
+    closingSummary:
+      "Paid Meta Ads and organic Instagram automation operated as complementary tracks across separate measurement windows—demonstrating how disciplined creative A/B testing and ManyChat DM capture sustain lead volume together.",
+    fallbackImage: "/images/about-strategist-3d.jpg",
+  },
+  {
+    id: "stitchery",
+    brandName: "Stitchery by Preet",
+    cardSubtitle: "D2C Digital Brand Launch & ManyChat Automation.",
+    projectTitle: "D2C Digital Brand Launch & ManyChat Automation",
+    category: "Brand Launch | Organic Growth | Marketing Automation",
+    overview:
+      "Developed a digital presence and marketing workflow for Stitchery by Preet, a handcrafted D2C fashion brand.",
+    objectives: [
+      "Build a digital brand presence from zero.",
+      "Increase organic visibility.",
+      "Generate product enquiries.",
+      "Automate Instagram interactions.",
+    ],
+    challenge:
+      "Establish brand credibility and handle 24/7 customer sizing and pricing questions from day one with zero followers and zero initial paid ad budget.",
+    strategyExecution: [
+      "Instagram marketing strategy.",
+      "Visual identity and content planning.",
+      "Reel content calendar.",
+      "Trend-aligned content.",
+      "Niche hashtag clusters.",
+      "ManyChat comment-to-DM flows.",
+      "Pricing auto-replies.",
+      "Story response triggers.",
+      "Keyword-based automation.",
+    ],
+    launchMetrics: [
+      {
+        value: "85,000+",
+        label: "Video Views",
+        period: "Achieved in the first month (Zero Paid Promotion)",
+      },
+      {
+        value: "50,000+",
+        label: "Organic Reach",
+        period: "Achieved in the first month",
+      },
+    ],
+    automationFlow: [
+      "Instagram Comment",
+      "ManyChat Trigger",
+      "Automated DM",
+      "Product Information",
+      "Customer Enquiry",
+    ],
+    tools: ["Instagram", "ManyChat", "Canva", "ChatGPT", "Leonardo AI"],
+    closingSummary:
+      "Pairing an aesthetic Reel launch calendar with automated ManyChat comment-to-DM workflows turned organic attention directly into structured customer enquiries without manual DM bottlenecks.",
+    fallbackImage: "/images/hero-workspace-3d.jpg",
+  },
+  {
+    id: "daydream",
+    brandName: "Daydream Epoxy",
+    cardSubtitle: "Technical & Off-Page SEO Campaign.",
+    projectTitle: "Technical & Off-Page SEO Campaign",
+    category: "SEO | Search Visibility | Organic Growth",
+    overview:
+      "Worked on an SEO campaign for Daydream Epoxy, focusing on off-page SEO, authority backlink acquisition and technical website optimisation.",
+    objectives: [
+      "Eliminate crawl and indexing barriers across core pages.",
+      "Strengthen domain authority via contextual backlinks.",
+      "Optimise on-page metadata structure and Core Web Vitals.",
+      "Establish disciplined keyword and competitor gap monitoring.",
+    ],
+    challenge:
+      "Unindexed pages, metadata gaps, and competitive search terms in the epoxy flooring and home renovation niche required foundational technical cleanup alongside off-page authority building.",
+    strategyExecution: [
+      "Technical SEO audit.",
+      "Off-page SEO.",
+      "Authority backlink acquisition.",
+      "Niche directory submissions.",
+      "Competitor gap analysis.",
+      "Meta structure optimisation.",
+      "Crawl error resolution.",
+      "Core Web Vitals optimisation.",
+      "Indexing monitoring.",
+      "Keyword ranking monitoring.",
+    ],
+    seoActivities: [
+      {
+        title: "Technical SEO Audit",
+        detail: "Full site crawl inspection identifying broken tags, redirect chains, and Core Web Vitals bottlenecks.",
+      },
+      {
+        title: "Backlink Acquisition Activities",
+        detail: "Contextual off-page authority link building and relevant niche directory submissions.",
+      },
+      {
+        title: "Competitor Analysis",
+        detail: "Keyword gap and referring-domain benchmarking via Ahrefs and SEMrush.",
+      },
+      {
+        title: "Crawl Error Resolution",
+        detail: "Resolved Search Console coverage warnings and metadata structure inconsistencies.",
+      },
+      {
+        title: "Search Indexing Improvements",
+        detail: "Ongoing indexing validation and sitemap hygiene monitoring inside Google Search Console.",
+      },
+      {
+        title: "Keyword Monitoring",
+        detail: "Month-on-month search ranking tracking for primary flooring service queries.",
+      },
+    ],
+    seoDisclaimer:
+      "Transparency Note: Specific quantified SEO percentage or traffic figures were not supplied for this engagement; no numerical improvements are estimated or fabricated.",
+    tools: ["Ahrefs", "SEMrush", "Google Search Console", "Ubersuggest"],
+    closingSummary:
+      "Combined Search Console technical hygiene with structured competitor analysis and authority link acquisition to build a clean foundation for sustainable organic search visibility.",
+    fallbackImage: "/images/about-strategist-3d.jpg",
+  },
+  {
+    id: "techwealth",
+    brandName: "Tech Wealth Coach",
+    cardSubtitle: "YouTube SEO & Content Strategy.",
+    projectTitle: "YouTube SEO & Content Strategy",
+    category: "YouTube Marketing | Content Creation | Video SEO",
+    overview:
+      "Built and independently managed an AI and finance-focused YouTube channel, handling the content creation and optimisation workflow.",
+    objectives: [
+      "Position a new AI and personal finance channel for discoverability.",
+      "Increase early-video retention and thumbnail click-through rate.",
+      "Rank tutorials across YouTube search via structured metadata SEO.",
+      "Track watch-time and subscriber momentum inside YouTube Studio.",
+    ],
+    challenge:
+      "Gain initial impressions, watch time, and subscriber traction as a brand-new creator inside the highly competitive finance and AI coaching category without outbound paid ads.",
+    strategyExecution: [
+      "Video scripting.",
+      "Video editing.",
+      "SEO-optimised titles.",
+      "Description optimisation.",
+      "Tag research.",
+      "Thumbnail design.",
+      "Content publishing.",
+      "YouTube Studio analytics monitoring.",
+    ],
+    youtubeMetrics: [
+      { value: "69,800+", label: "Impressions" },
+      { value: "113+", label: "Watch Hours" },
+      { value: "101", label: "New Subscribers" },
+    ],
+    youtubePeriod: "28 Days Measurement Period • Tracked via YouTube Studio",
+    tools: [
+      "YouTube Studio",
+      "Adobe Premiere Pro",
+      "CapCut",
+      "Canva",
+      "ChatGPT",
+    ],
+    closingSummary:
+      "Focused scripting around high-retention opening hooks, contrast-rich custom thumbnails, and search-aligned video metadata generated measurable early-stage momentum in 28 days.",
+    fallbackImage: "/images/testimonial-client-3d.jpg",
+  },
+];
+
 export const SERVICES: ServiceItem[] = [
   {
     slug: "performance-marketing",

@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: "/assets/ad-vridhi-logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -41,7 +44,7 @@ export const metadata: Metadata = {
     description: SITE_INFO.positioning,
     images: [
       {
-        url: "/assets/ad-vridhi-logo.jpg",
+        url: "/assets/ad-vridhi-logo.png",
         width: 1024,
         height: 1024,
         alt: "Ad-Vridhi Official Logo",
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ad-Vridhi | Creative Digital Marketing, Web Development & AI Agency",
     description: SITE_INFO.positioning,
-    images: ["/assets/ad-vridhi-logo.jpg"],
+    images: ["/assets/ad-vridhi-logo.png"],
   },
 };
 

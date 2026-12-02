@@ -7,9 +7,9 @@ import { ToolsWall } from "@/components/ToolsWall";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { WebDesignShowcase } from "@/components/WebDesignShowcase";
 import { CapabilitiesCharacterStage } from "@/components/CapabilitiesCharacterStage";
+import { PortfolioCaseStudiesSection } from "@/components/PortfolioCaseStudiesSection";
 import { MagneticLink } from "@/components/MagneticLink";
 import {
-  PORTFOLIO_BRANDS,
   PROCESS_STEPS,
   SERVICES,
   SITE_INFO,
@@ -21,33 +21,8 @@ export default function HomePage() {
       {/* 1. Interactive 3D Hero Section */}
       <HeroSection />
 
-      {/* 2. Client / Brand Portfolio Reference Showcase */}
-      <section className="border-y border-brand-lavender bg-[#FAF8FF] py-12">
-        <div data-gsap-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-center font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-deep">
-            Creative Experiences. Measurable Growth.
-          </p>
-          <p className="mt-1.5 text-center text-xs text-brand-muted">
-            Selected brands &amp; campaigns from founder {SITE_INFO.founder.name}&apos;s documented portfolio experience
-          </p>
-
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PORTFOLIO_BRANDS.map((brand) => (
-              <div
-                key={brand.name}
-                className="flex flex-col justify-between rounded-2xl border border-brand-lavender bg-white px-5 py-4 text-center shadow-xs transition hover:-translate-y-1 hover:border-brand-purple/40 hover:shadow-soft"
-              >
-                <div className="font-display text-lg font-extrabold tracking-tight text-brand-ink">
-                  {brand.name}
-                </div>
-                <div className="mt-1 text-xs font-medium text-brand-muted">
-                  {brand.context}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. Interactive 3D Portfolio Case Study Launcher */}
+      <PortfolioCaseStudiesSection />
 
       {/* 3. Services Section with Interactive 3D Tilt Cards */}
       <section className="bg-white py-20 sm:py-28" id="services">

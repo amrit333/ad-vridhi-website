@@ -7,7 +7,7 @@ export function OrganizationJsonLd() {
     "@type": "ProfessionalService",
     name: SITE_INFO.brandName,
     url: SITE_INFO.siteUrl,
-    logo: `${SITE_INFO.siteUrl}/assets/ad-vridhi-logo.jpg`,
+    logo: `${SITE_INFO.siteUrl}/assets/ad-vridhi-logo.png`,
     description: SITE_INFO.positioning,
     founder: {
       "@type": "Person",
